@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#95d4fb">
+  <title>Thimble • A pocket arcade for you</title>
+  <meta name="description" content="Play all 12 Thimble apps in your browser. Tilt this one-button arcade to draw in Ink, race through the dunes or explore Grand Tilt Atoll.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2313283d' d='M2 0h12v16H2z'/%3E%3Cpath fill='white' d='M3 1h10v14H3z'/%3E%3Cpath fill='%2313283d' d='M4 3h8v8H4z'/%3E%3Cpath fill='%23ff5448' d='M5 5h2v1h2V5h2v3H9v1H7V8H5z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="arcade" aria-label="Play Thimble">
+    <div id="stage">
+      <canvas id="winter" aria-hidden="true"></canvas>
+      <div id="snow" aria-hidden="true"></div>
+      <header>
+        <h1>Thimble</h1>
+        <nav aria-label="Simulator options">
+          <button id="sound" class="round" aria-label="Mute sound" title="Mute sound">
+            <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a8.8 8.8 0 0 1 0 13"/><path class="slash" d="m16 10 5 5m-5 0 5-5"/></svg>
+          </button>
+          <button id="expand" class="round" aria-label="Expand game" title="Expand game">
+            <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path class="open" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="close" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg>
+          </button>
+        </nav>
+      </header>
+      <div id="play" tabindex="0" role="application" aria-label="Thimble simulator. Right-drag or use arrow keys to tilt. Click or press Space for the button. Hold for the menu. R centers the device.">
+        <div class="platform" aria-hidden="true">
+          <div class="shadow"></div>
+          <div id="device"></div>
+          <div class="hint tilt">
+            <svg class="mouse stroke" viewBox="0 0 84 63">
+              <g transform="rotate(14 42 31)">
+                <path d="M42 4C26 4 24 20 24 34s5 24 18 24c14 0 18-12 18-24S60 4 42 4Z"/>
+                <path d="M42 5v21m-17 1q18-2 34 0"/>
+                <path fill="currentColor" d="M44 8Q55 8 56 24H44Z"/>
+              </g>
+              <path d="M9 17 3 23l6 6M4 23h11m60 10 6 6-6 6m6-6H69"/>
+            </svg>
+            <strong>Right-drag to tilt</strong>
+            <svg class="arrow stroke" viewBox="0 0 157 66"><path d="M4 12c22 40 71 40 67 13C68 5 42 27 70 44c23 15 55 12 80-6m-20-2 21 1-9 17"/></svg>
+          </div>
+          <div class="hint press">
+            <strong>Click to press</strong>
+            <span>Hold for the menu</span>
+            <svg class="arrow stroke" viewBox="0 0 146 64"><path d="M140 5C121 40 70 63 7 42m12 15L6 41l21-3"/></svg>
+          </div>
+          <div class="hint touchHint">Drag to tilt · Tap to press · Hold for menu</div>
+        </div>
+        <span id="loading" role="status">Wrapping your gift…</span>
+      </div>
+      <div id="issue" hidden role="alert">
+        <b>Thimble couldn’t start</b>
+        <p id="reason"></p>
+        <button id="retry">Try again</button>
+      </div>
+      <div id="tools" hidden>
+        <button id="center" title="Center the tilt (R)"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/></svg>Center</button>
+        <button id="buttonPad">Press</button>
+        <button id="shake" hidden title="Shake the device (K)" aria-keyshortcuts="K"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3.5 7v10m17-10v10M11 16h2"/></svg>Shake</button>
+        <button id="menu" title="Open the device menu (M)"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>Menu</button>
+      </div>
+    </div>
+    <div class="shelf layout">
+      <div class="intro">
+        <h2>Pick a game</h2>
+        <p id="tip" aria-live="polite">Open your present or jump straight into a game.</p>
+        <button id="help" title="Controls" aria-haspopup="dialog"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 2v.1"/></svg>Controls</button>
+      </div>
+      <div id="games" role="group" aria-label="Play an app"></div>
+      <p class="notice" id="flat" hidden role="status"><b>Flat view</b> The 3D case couldn’t load. You can keep playing here. Enable WebGL in your browser and <button id="restoreCase">retry the 3D view</button>.</p>
+      <p class="notice" id="silent" hidden role="status"><b>Sound unavailable</b> Allow audio for this page or play silently. <button id="restoreAudio">Try sound again</button></p>
+      <p id="storage" hidden role="status">Scores and settings will last for this tab only. Allow site storage in this browser, then <button id="save">save again</button>.</p>
+    </div>
+  </section>
+
+  <div class="story">
+    <section class="layout inside" aria-label="Thimble hardware">
+      <dl>
+        <div><dt><span class="chip"></span>Brain</dt><dd>Seeed XIAO ESP32-C6<br>160 MHz · 4 MB flash</dd></div>
+        <div><dt><span class="glass"></span>Screen</dt><dd>128 × 128 OLED<br>1 bit per pixel · 2 KB per frame</dd></div>
+        <div><dt><span class="tilter"></span>Motion</dt><dd>MPU-6050<br>Accelerometer and gyroscope</dd></div>
+        <div><dt><span class="speaker">♪</span>Sound</dt><dd>27 mm piezo disc</dd></div>
+      </dl>
+    </section>
+    <section class="layout build" aria-label="Make your first game">
+      <div>
+        <ol>
+          <li>Play <button id="tryInk">Ink</button>. Tilt to draw, tap to lift the pen, then double-tap to clear the screen.</li>
+          <li>Open <a href="https://github.com/wareabouts/ESPKeychain/blob/main/firmware/ESPKeychain/Ink.h">Ink.h</a> to see how one frame works. The launcher handles timing, gestures and sound.</li>
+          <li>Start a new <code>Game</code> class, register it in <code>apps[]</code> and upload the sketch over USB-C when your Thimble arrives.</li>
+        </ol>
+        <a class="guide" href="https://github.com/wareabouts/ESPKeychain/blob/main/docs/apps.md">Make your first game <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure>
+        <figcaption>Ink.h</figcaption>
+        <pre><code><em>while</em> (elapsed &gt;= 8) {
+  elapsed -= 8;
+  x = move(x, f.gravityX);
+  y = move(y, f.gravityY);
+
+  bezel::keepInside(x,y,256,2);
+  <em>if</em> (pen) paper.plot(x/256, y/256);
+}</code></pre>
+      </figure>
+    </section>
+  </div>
+</main>
+<footer class="layout"><a href="https://github.com/wareabouts/ESPKeychain">Source code ↗</a><a href="#arcade">Back to play ↑</a></footer>
+<dialog id="controls" aria-labelledby="playTitle">
+  <form method="dialog"><button class="round" aria-label="Close controls">×</button></form>
+  <h2 id="playTitle">How to play</h2>
+  <p><b>Tilt</b> by dragging with the right mouse button or a finger. Start anywhere in the sky. Release to keep that angle. Press <kbd>R</kbd> or use Center to level it.</p>
+  <p><b>Press</b> with a left click, a tap or <kbd>Space</kbd>. Hold for a moment to open the menu. Tilt to aim, then press to select. Double-press to go back in menus.</p>
+  <p><b>On a keyboard</b>, use the arrow keys or WASD to tilt. Press <kbd>M</kbd> for the menu. You can also pick a game below the device.</p>
+  <p><b>Shake</b> the device in Flow or Jelly with <kbd>K</kbd> or the Shake button. Try it after the sand settles.</p>
+  <form method="dialog"><button class="guide">Got it</button></form>
+</dialog>
+<noscript>Open this page with JavaScript enabled to play Thimble.</noscript>
+<script src="pixels.js"></script>
+<script src="scenery.js"></script>
+<script src="device.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
