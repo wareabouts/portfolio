@@ -15,7 +15,17 @@ const apps=[
   ['Screen','Tilt and press to choose an effect. Press to cycle or double-press for the gallery.'],
   ['Atoll','Tilt sideways to turn and forward to walk. Press for the map, vehicles, police and weapons. Double-press by a car to drive or elsewhere to aim. Press to honk or fire. Double-press again to leave aim, step out or bail at speed.','Grand Tilt Atoll']
 ];
-winterScene($('winter'),$('snow'));
+// Start the flakes partway through their fall so they arrive at different times.
+for(let i=0;i<54;i++){
+  const flake=document.createElement('b');
+  const duration=14+Math.random()*18;
+  flake.style.left=Math.random()*100+'%';
+  flake.style.width=2+Math.random()*2+'px';
+  flake.style.animationDuration=duration+'s';
+  flake.style.animationDelay=-Math.random()*duration+'s';
+  flake.style.opacity=.48+Math.random()*.45;
+  $('snow').append(flake);
+}
 const buttons=apps.map(([name,,title],i)=>{
   const button=document.createElement('button');
   button.innerHTML=pixelIcon(i)+'<span>'+name+'</span>';
