@@ -7,7 +7,7 @@
   <title>Build Thimble • Square OLED guide</title>
   <meta name="description" content="Trace the 3D wiring, check off the parts, and build a Thimble with a XIAO ESP32-C6, a square OLED, tilt controls and a piezo disc.">
   <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="build.css">
+  <link rel="stylesheet" href="build.css?v=2">
   <script src="build.js" defer></script>
 </head>
 <body class="manual" id="top">
@@ -26,6 +26,7 @@
         </div>
         <nav aria-label="Jump to a section">
           <a href="#parts">Shopping list ↓</a>
+          <a href="#case">V5 case ↓</a>
           <a href="#assembly">Assembly ↓</a>
         </nav>
       </div>
@@ -107,13 +108,50 @@
             <a href="https://www.amazon.com/dp/B07CPPS16K" target="_blank" rel="noopener noreferrer" aria-label="Amazon for Insulating film (opens in new tab)">Amazon ↗</a>
           </li>
           <li>
-            <label><input type="checkbox" value="box"><span>1 × Printed enclosure<small>The link is for white PLA filament. The public case is a wider prototype than the one in Play. Match fasteners to your print.</small></span></label>
-            <a href="https://www.amazon.com/dp/B0BV24RX9Q" target="_blank" rel="noopener noreferrer" aria-label="Amazon for 1 × Printed enclosure (opens in new tab)">Amazon ↗</a>
+            <label><input type="checkbox" value="box"><span>1 × V5 enclosure<small>Print one body and one snap-fit lid. The Amazon link is for white PLA filament.</small></span></label>
+            <a href="https://www.amazon.com/dp/B0BV24RX9Q" target="_blank" rel="noopener noreferrer" aria-label="Amazon for white PLA filament (opens in new tab)">Amazon ↗</a>
           </li>
         </ul>
       </div>
-      <p class="bench"><b>At the bench</b> &nbsp; Bring a multimeter, soldering iron, solder, wire strippers, flush cutters and a USB-C data cable. You’ll also need a mating battery connector, insulating pads for the piezo rim and fasteners that fit your case. <a href="https://github.com/wareabouts/ESPKeychain/tree/main/case">Case files &amp; fasteners ↗</a></p>
+      <p class="bench"><b>At the bench</b> &nbsp; Bring a multimeter, soldering iron, solder, wire strippers, flush cutters and a USB-C data cable. You’ll also need a mating battery connector and insulating pads for the piezo rim.</p>
       <div class="list-end"><span id="storage-tip">Tick each part as you collect it.</span><button id="print-list" hidden>Print shopping list</button></div>
+    </section>
+
+    <section class="manual-width" id="case" aria-labelledby="case-title">
+      <div class="section-head">
+        <div>
+          <h2 id="case-title">V5 case files</h2>
+          <p>The same snap-fit shell you see in Play. I printed mine in white PLA.</p>
+        </div>
+        <a class="bundle" href="case/Thimble-V5.zip" download>
+          <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Download all four (ZIP)
+        </a>
+      </div>
+      <div class="shell-parts">
+        <article>
+          <img src="case/Body-V5.png" width="320" height="320" loading="lazy" alt="V5 body with the screen opening against the print bed">
+          <div>
+            <h3>Body</h3>
+            <p>38.25 × 51.35 × 13.50 mm</p>
+            <a download href="case/Body-V5.stl" aria-label="Download body STL for printing">Print STL ↓</a>
+            <a download href="case/Body-V5.step" aria-label="Download body STEP for editing">Edit STEP ↓</a>
+          </div>
+        </article>
+        <article>
+          <img src="case/Lid-V5.png" width="320" height="320" loading="lazy" alt="V5 lid with the round piezo pocket facing up">
+          <div>
+            <h3>Lid</h3>
+            <p>38.25 × 51.35 × 7.85 mm</p>
+            <a download href="case/Lid-V5.stl" aria-label="Download lid STL for printing">Print STL ↓</a>
+            <a download href="case/Lid-V5.step" aria-label="Download lid STEP for editing">Edit STEP ↓</a>
+          </div>
+        </article>
+      </div>
+      <div class="case-tips">
+        <p><b>To print</b> &nbsp; Load both STLs in millimeters at 100% scale. The flat outer faces go on the bed. Check the fit of the empty shell before installing the electronics.</p>
+        <p><b>To modify</b> &nbsp; Import both STEP solids into CAD at their original coordinates to see how the halves fit together. The round recess in the lid holds the 27 mm piezo.</p>
+      </div>
     </section>
 
     <div class="steps-bg">
@@ -164,7 +202,7 @@
           </li>
           <li>
             <h3>Close the case</h3>
-            <p>With power disconnected, check that the insulated divider shields the pouch from every lead and the lid closes without pressure. Keep the piezo and fasteners clear of the cell. Never force the shell closed. Reconnect only after checking the fit. Test the slide, button, tilt and sound again.</p>
+            <p>With power disconnected, check that the insulated divider shields the pouch from every lead. Keep the piezo clear of the cell and tuck wires away from the snap tabs. If the lid resists or presses on the pouch, stop and check the fit. Once everything clears, reconnect the pack, snap the lid into place and test the slide, button, tilt and sound again.</p>
             <p><a href="https://github.com/wareabouts/ESPKeychain/blob/main/docs/hardware.md">Full bench checks ↗</a> &nbsp; <a href="https://github.com/wareabouts/ESPKeychain/blob/main/docs/apps.md#follow-a-frame-through-a-game">Explore the game code ↗</a></p>
           </li>
         </ol>
