@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#95d4fb">
+  <title>Build Thimble • Square OLED guide</title>
+  <meta name="description" content="Trace the 3D wiring, check off the parts, and build a Thimble with a XIAO ESP32-C6, a square OLED, tilt controls and a piezo disc.">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="build.css">
+  <script src="build.js" defer></script>
+</head>
+<body class="manual" id="top">
+  <header>
+    <a class="wordmark" href="./">Thimble</a>
+    <nav aria-label="Thimble">
+      <div class="tabs"><a href="./">Play</a><a href="build.html" aria-current="page">Build guide</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="manual-width" id="wiring" aria-labelledby="title">
+      <div class="lead">
+        <div>
+          <h1 id="title">Build Thimble</h1>
+          <p>Square OLED · XIAO ESP32-C6 · One button and tilt</p>
+        </div>
+        <nav aria-label="Jump to a section">
+          <a href="#parts">Shopping list ↓</a>
+          <a href="#assembly">Assembly ↓</a>
+        </nav>
+      </div>
+      <div class="wiring-frame">
+        <iframe title="Thimble square OLED wiring viewer" id="viewer" src="wiring.html"></iframe>
+      </div>
+      <div class="model-links">
+        <button id="back-step" hidden></button>
+        <span>Pick a circuit to trace its wires. Move the layers apart to see hidden pads.</span>
+        <a href="wiring.html" id="full" target="_blank" rel="noopener">Open 3D view ↗</a>
+        <a href="https://github.com/wareabouts/ESPKeychain/blob/main/docs/hardware.md#stack-and-pin-map">Pin table ↗</a>
+      </div>
+    </section>
+
+    <section class="manual-width" id="parts" aria-labelledby="list-title">
+      <div class="section-head">
+        <div>
+          <h2 id="list-title">Shopping list</h2>
+          <p>For one Thimble. Kits cover multiple parts. Check fit and ratings before buying.</p>
+        </div>
+        <div id="tally" hidden><output id="count" aria-live="polite"></output><progress id="have" aria-label="Parts collected"></progress></div>
+      </div>
+      <p id="save-failed" role="status" hidden>These checks last until you leave the page. Allow site storage and <button id="retry-list">try saving again</button>, or print this list to keep a copy.</p>
+      <div class="kit">
+        <h3>Boards &amp; controls</h3>
+        <ul>
+          <li>
+            <label><input type="checkbox" value="c6"><span>1 × XIAO ESP32-C6<small>Seeed Studio, USB-C. Look for C6 on the shield.</small></span></label>
+            <a href="https://www.amazon.com/dp/B0DJ6N55FX" target="_blank" rel="noopener noreferrer" aria-label="Amazon for 1 × XIAO ESP32-C6 (opens in new tab)">Amazon ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="display"><span>1 × 1.5″ square OLED<small>HiLetgo SH1107, white, 128 × 128, four-pin I²C. Check the printed pin order.</small></span></label>
+            <a href="https://www.amazon.com/dp/B0CFF17DGH" target="_blank" rel="noopener noreferrer" aria-label="Amazon for 1 × 1.5″ square OLED (opens in new tab)">Amazon ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="imu"><span>1 × GY-521 motion board<small>hiBCTR MPU-6050 accelerometer and gyroscope. Check the first four posts against the OLED.</small></span></label>
+            <a href="https://www.amazon.com/dp/B0DSZN72BT" target="_blank" rel="noopener noreferrer" aria-label="Amazon for 1 × GY-521 motion board (opens in new tab)">Amazon ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="switch"><span>1 × MSS-22D18G2 slide switch<small>Choose MSS22D18G2 from the EGSCST 17-model kit. Verify two independent rows of three terminals with a meter.</small></span></label>
+            <a href="https://www.amazon.com/dp/B0F9XFPWZC" target="_blank" rel="noopener noreferrer" aria-label="Amazon kit for 1 × MSS-22D18G2 slide switch (opens in new tab)">Amazon kit ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="button"><span>1 × Momentary pushbutton<small>Normally open. Match the body and plunger length to your case before ordering.</small></span></label>
+            <a href="https://www.amazon.com/dp/B0FWB4ZVKJ" target="_blank" rel="noopener noreferrer" aria-label="Amazon example for 1 × Momentary pushbutton (opens in new tab)">Amazon example ↗</a>
+          </li>
+        </ul>
+        <h3>Power &amp; sound</h3>
+        <ul>
+          <li>
+            <label><input type="checkbox" value="pack"><span>1 × Protected 1S LiPo<small>JLJLUP 3.7 V, 250 mAh. Verify protection and ratings in step 6 before connecting it. USB alone works for bench tests.</small></span></label>
+            <a href="https://www.amazon.com/dp/B0H2PKD9NM" target="_blank" rel="noopener noreferrer" aria-label="Amazon for 1 × Protected 1S LiPo (opens in new tab)">Amazon ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="meter"><span>2 × 220 kΩ resistors<small>R1 and R2 · 1%, ¼ W axial. The ELEGOO kit covers both resistor rows. Check for 220,000 Ω with a meter.</small></span></label>
+            <a href="https://www.amazon.com/dp/B072BL2VX1" target="_blank" rel="noopener noreferrer" aria-label="Amazon kit for 2 × 220 kΩ resistors (opens in new tab)">Amazon kit ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="series"><span>2 × 1 kΩ resistors<small>Same ¼ W kit. R3 discharges the switched rail. R4 goes in series with the piezo.</small></span></label>
+            <a href="https://www.amazon.com/dp/B072BL2VX1" target="_blank" rel="noopener noreferrer" aria-label="Amazon kit for 2 × 1 kΩ resistors (opens in new tab)">Amazon kit ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="ceramic"><span>1 × 100 nF ceramic capacitor<small>C1 · 0.1 µF, marked 104. The model uses 2.54 mm lead spacing.</small></span></label>
+            <a href="https://www.amazon.com/dp/B0D2GVNDHY" target="_blank" rel="noopener noreferrer" aria-label="Amazon kit for 1 × 100 nF ceramic capacitor (opens in new tab)">Amazon kit ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="piezo"><span>1 × Passive piezo disc<small>Two electrodes, 27 mm diameter. Check 3.3 V drive and lid clearance. The model allows 0.4 mm thickness.</small></span></label>
+            <a href="https://www.amazon.com/dp/B077YJ3H6R" target="_blank" rel="noopener noreferrer" aria-label="Amazon example for 1 × Passive piezo disc (opens in new tab)">Amazon example ↗</a>
+          </li>
+        </ul>
+        <h3>Wiring &amp; enclosure</h3>
+        <ul>
+          <li>
+            <label><input type="checkbox" value="wire"><span>Insulated hookup wire<small>28–30 AWG for board jumpers. Use flexible stranded leads for the controls, cell and lid.</small></span></label>
+            <a href="https://www.amazon.com/dp/B01M70EDCW" target="_blank" rel="noopener noreferrer" aria-label="Amazon example for Insulated hookup wire (opens in new tab)">Amazon example ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="insulate"><span>Insulating film<small>Cut polyimide tape to cover exposed contacts. Add sleeving, strain relief and a smooth divider between the pack and solder joints.</small></span></label>
+            <a href="https://www.amazon.com/dp/B07CPPS16K" target="_blank" rel="noopener noreferrer" aria-label="Amazon for Insulating film (opens in new tab)">Amazon ↗</a>
+          </li>
+          <li>
+            <label><input type="checkbox" value="box"><span>1 × Printed enclosure<small>The link is for white PLA filament. The public case is a wider prototype than the one in Play. Match fasteners to your print.</small></span></label>
+            <a href="https://www.amazon.com/dp/B0BV24RX9Q" target="_blank" rel="noopener noreferrer" aria-label="Amazon for 1 × Printed enclosure (opens in new tab)">Amazon ↗</a>
+          </li>
+        </ul>
+      </div>
+      <p class="bench"><b>At the bench</b> &nbsp; Bring a multimeter, soldering iron, solder, wire strippers, flush cutters and a USB-C data cable. You’ll also need a mating battery connector, insulating pads for the piezo rim and fasteners that fit your case. <a href="https://github.com/wareabouts/ESPKeychain/tree/main/case">Case files &amp; fasteners ↗</a></p>
+      <div class="list-end"><span id="storage-tip">Tick each part as you collect it.</span><button id="print-list" hidden>Print shopping list</button></div>
+    </section>
+
+    <div class="steps-bg">
+      <section class="manual-width" id="assembly" aria-labelledby="steps-title">
+        <h2 id="steps-title">Assembly</h2>
+        <p class="warning"><strong>Start unpowered.</strong> Unplug USB and disconnect the cell before soldering or testing continuity. The slide switch leaves the battery pads live, even in OFF. Keep the cell disconnected through the USB tests.</p>
+        <ol class="steps">
+          <li>
+            <h3>Check the fit</h3>
+            <p>Place the OLED glass down on a soft surface, header at the top. Point USB-C right with the XIAO shield facing you. Face the GY-521 chips toward the OLED. Check the actual labels, button travel and lid clearance before trimming anything. With the pack disconnected, prepare short insulated leads on BAT+ and BAT− before covering the underside. Insulate the loose ends separately.</p>
+            <p>Leave room for a USB plug and access to BOOT and RESET. Check the OLED and sensor’s combined peak and startup current against your <a href="https://datasheet.lcsc.com/datasheet/pdf/257b9c94564ec11493db9cf754f9732e.pdf?productCode=C431542#page=3">switch rating</a>. If it’s insufficient or unknown, stop and review the <a href="https://github.com/wareabouts/ESPKeychain/blob/main/docs/hardware.md#power-switch">switch options</a>.</p>
+            <a class="trace" href="wiring.html#usb">Inspect USB access</a>
+          </li>
+          <li>
+            <h3>Share the display bus</h3>
+            <p>Match <b>VCC · GND · SCL · SDA</b> on both boards. Use only the first four matching GY-521 holes. Route SCL to <b>D5</b>, SDA to <b>D4</b> and ground to XIAO <b>GND</b>. Keep the adjacent D6 pad clear. Save VCC for the switch.</p>
+            <a class="trace" href="wiring.html#scl">Trace SCL</a><a class="trace" href="wiring.html#sda">Trace SDA</a><a class="trace" href="wiring.html#gnd">Trace ground</a>
+          </li>
+          <li>
+            <h3>Wire the two switch poles</h3>
+            <p>Use continuity mode on the loose switch. In each row, identify the common and the end it touches in each position. Mark ON and OFF for both rows. Verify the two rows are electrically separate.</p>
+            <div class="poles">
+              <div><b>B · Power</b><p>3V3 to B ON. B common to D1 and both VCC pins. B OFF through R3 (1 kΩ) to ground. Keep D1 an input and leave EN free.</p></div>
+              <div><b>A · Battery meter</b><p>BAT+ through R1 (220 kΩ) to A ON. Leave A OFF isolated. Connect R2 (220 kΩ) and C1 (100 nF) in parallel from A common to ground.</p></div>
+            </div>
+            <p><strong>Leave D0 disconnected until step 6.</strong> Insulate the sense lead. Never connect raw BAT+ to a GPIO or 3V3.</p>
+            <a class="trace" href="wiring.html#vcc">Trace power</a><a class="trace" href="wiring.html#parts">See the divider</a>
+          </li>
+          <li>
+            <h3>Add the button and piezo</h3>
+            <p>Wire the normally open button between <b>D8</b> and GND. Connect <b>D7</b> through R4 (1 kΩ) to the piezo’s center electrode, and the brass rim to GND. Support just the rim inside the lid, insulate the back and leave slack to open it.</p>
+            <a class="trace" href="wiring.html#key">Trace button</a><a class="trace" href="wiring.html#sound">Trace sound</a>
+          </li>
+          <li>
+            <h3>Upload and test over USB</h3>
+            <p>Check for shorts with both power sources disconnected. With the slide ON and the battery still isolated, connect a USB-C data cable. Extract the <a href="https://wareabouts.github.io/ESPKeychain/firmware/ESPKeychain.zip">public sketch ZIP</a> and open <code>ESPKeychain.ino</code> in Arduino IDE. Keep the whole folder together, including <code>partitions.csv</code>.</p>
+            <p>Use <b>esp32 by Espressif Systems 3.3.12</b>, board <b>XIAO_ESP32C6</b>, 4 MB flash, USB CDC On Boot enabled and full flash erase disabled. Choose the port and upload. The public sketch has 11 apps. Play previews 12, including Atoll.</p>
+            <p>Expect Flow to react to tilt. Hold the button to open the menu, then try Settings → Sound. Verify D1 is high in ON and low in OFF, and the OLED and sensor turn off with the slide.</p>
+            <details><summary>No port or a blank screen?</summary><p>Try a known data cable and close any serial monitor. With USB connected and the slide ON, hold BOOT, tap RESET, then release BOOT. Select the new port and upload. Tap RESET alone afterward. If the display stays blank, unplug USB before rechecking the shared header and switched VCC. <a href="https://github.com/wareabouts/ESPKeychain/blob/main/docs/hardware.md#troubleshooting">Read the diagnostic blink codes ↗</a></p></details>
+          </li>
+          <li>
+            <h3>Verify the battery meter</h3>
+            <p>Unplug USB. Verify polarity, protection against overcharge, over-discharge, excess current and shorts, and the pack’s peak load rating. Confirm it accepts 4.2 V charging at the <a href="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/XIAO_ESP32_C6_v1.0_SCH_260114.pdf#page=4">board’s nominal 120 mA</a> with tolerance. If any rating is unknown, leave the cell disconnected and use USB alone. <a href="https://learn.adafruit.com/li-ion-and-lipoly-batteries/protection-circuitry">Battery protection guide ↗</a></p>
+            <p>Keep D0 isolated. With USB unplugged, use a compatible connector to attach the checked pack to BAT+ and BAT−. Measure A common relative to GND. Expect <b>half the battery voltage in ON</b> (2.10 V for 4.20 V) and near zero in OFF after a moment.</p>
+            <details><summary>Seeing full battery voltage at the midpoint?</summary><p>Disconnect the pack. Keep D0 isolated. Check both resistor values with a meter and confirm that R2 reaches GND. Recheck the pole assignments, then repeat the midpoint test. <a href="https://github.com/wareabouts/ESPKeychain/blob/main/docs/battery.md#first-upload-and-meter-checks">Meter checks ↗</a></p></details>
+            <p>Only after the measurements pass, disconnect the pack and USB again and connect A common to D0. Insulate the joints, reconnect the pack and compare Settings → Power with your meter.</p>
+            <a class="trace" href="wiring.html#sense">Trace D0</a><a class="trace" href="wiring.html#bat">Trace battery</a>
+          </li>
+          <li>
+            <h3>Close the case</h3>
+            <p>With power disconnected, check that the insulated divider shields the pouch from every lead and the lid closes without pressure. Keep the piezo and fasteners clear of the cell. Never force the shell closed. Reconnect only after checking the fit. Test the slide, button, tilt and sound again.</p>
+            <p><a href="https://github.com/wareabouts/ESPKeychain/blob/main/docs/hardware.md">Full bench checks ↗</a> &nbsp; <a href="https://github.com/wareabouts/ESPKeychain/blob/main/docs/apps.md#follow-a-frame-through-a-game">Explore the game code ↗</a></p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer class="manual-width"><a href="./">← Play Thimble</a><a href="#top">Back to wiring ↑</a></footer>
+</body>
+</html>
